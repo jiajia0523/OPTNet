@@ -1,0 +1,41 @@
+model:
+  num_classes: 15
+  backbone: tiny
+  pretrained_backbone: false
+  train_backbone: true
+  d_model: 128
+  nheads: 4
+  encoder_layers: 2
+  decoder_layers: 2
+  dim_feedforward: 512
+  num_queries: 40
+  topk_candidates: 40
+  dropout: 0.1
+
+loss:
+  cls_loss_weight: 2.0
+  l1_loss_weight: 5.0
+  gwd_loss_weight: 5.0
+  center_loss_weight: 1.0
+  ori_loss_weight: 1.0
+  no_object_weight: 0.1
+  uncertainty_min: -4.0
+  uncertainty_max: 4.0
+
+train:
+  seed: 42
+  device: auto
+  image_size: 128
+  batch_size: 2
+  epochs: 1
+  max_steps: 3
+  lr: 0.0001
+  weight_decay: 0.0001
+  num_workers: 0
+  output_dir: runs/smoke
+
+data:
+  type: synthetic
+  num_samples: 8
+  min_objects: 1
+  max_objects: 5

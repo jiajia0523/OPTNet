@@ -1,0 +1,42 @@
+model:
+  num_classes: 15
+  backbone: resnet50_fpn
+  pretrained_backbone: true
+  train_backbone: true
+  d_model: 256
+  nheads: 8
+  encoder_layers: 6
+  decoder_layers: 6
+  dim_feedforward: 1024
+  num_queries: 300
+  topk_candidates: 300
+  dropout: 0.1
+
+loss:
+  cls_loss_weight: 2.0
+  l1_loss_weight: 5.0
+  gwd_loss_weight: 5.0
+  center_loss_weight: 1.0
+  ori_loss_weight: 1.0
+  no_object_weight: 0.1
+  uncertainty_min: -4.0
+  uncertainty_max: 4.0
+
+train:
+  seed: 42
+  device: auto
+  image_size: 1024
+  batch_size: 2
+  epochs: 36
+  max_steps: -1
+  lr: 0.0001
+  backbone_lr: 0.00001
+  weight_decay: 0.0001
+  lr_drop_epoch: 30
+  num_workers: 4
+  output_dir: runs/optnet_r50_fpn
+
+data:
+  type: rotated_coco
+  train_json: data/dota/train.json
+  image_root: data/dota/images
